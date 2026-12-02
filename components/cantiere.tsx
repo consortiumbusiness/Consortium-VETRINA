@@ -10,7 +10,7 @@ export function Cantiere({ titolo = true }: { titolo?: boolean }) {
             <span className="font-mono text-sm text-t3">—</span>
           </div>
           <div className="md:col-span-6">
-            <div className="label label-accent mb-4">In cantiere · ottobre 2026</div>
+            <div className="label label-accent mb-4">In cantiere · dicembre 2026</div>
             <h3
               className="display text-[clamp(1.9rem,4vw,3.6rem)] text-paper"
               data-split

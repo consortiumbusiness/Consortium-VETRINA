@@ -81,9 +81,16 @@ export default async function PaginaProgetto({ params }: Props) {
                 >
                   {p.link.href.replace("https://", "")} ↗
                 </a>
+              ) : p.scarica ? (
+                <a
+                  href="/scarica"
+                  className="text-[13px] leading-snug text-paper underline decoration-[color:var(--line-2)] underline-offset-4 transition-colors hover:decoration-paper"
+                >
+                  {p.scarica.label} · {p.scarica.nota} ↓
+                </a>
               ) : (
                 <div className="text-[13px] leading-snug text-t2">
-                  Area riservata del cliente
+                  {p.online ?? "Area riservata del cliente"}
                 </div>
               )}
             </div>

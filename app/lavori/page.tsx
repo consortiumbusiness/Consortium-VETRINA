@@ -7,7 +7,7 @@ import { PROGETTI } from "@/lib/progetti";
 export const metadata: Metadata = {
   title: "Lavori — Consortium Business Suite",
   description:
-    "E-commerce, gestionali, cataloghi e strutture ricettive costruiti da Consortium Business Suite, e i cantieri aperti oggi.",
+    "App per iPhone, casse da banco, piattaforme, gestionali ed e-commerce costruiti da Consortium Business Suite, e i cantieri aperti oggi.",
 };
 
 export default function Lavori() {

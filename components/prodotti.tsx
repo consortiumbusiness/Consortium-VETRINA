@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 
-type Stato = "produzione" | "arrivo" | "disponibile";
+type Stato = "produzione" | "arrivo" | "disponibile" | "collaudo";
 
 const STATI: Record<Stato, string> = {
   produzione: "In produzione",
   arrivo: "In arrivo su App Store",
   disponibile: "Disponibile",
+  collaudo: "In collaudo",
 };
 
 const FAMIGLIE = [
@@ -26,6 +27,8 @@ const PRODOTTI: {
   testo: string;
   stato: Stato;
   famiglia: Exclude<Famiglia, "Tutti">;
+  pagina?: string;
+  scarica?: boolean;
 }[] = [
   {
     nome: "Flow",
@@ -44,12 +47,23 @@ const PRODOTTI: {
     famiglia: "Commercio",
   },
   {
-    nome: "App per rivenditori di orologi",
-    per: "iPhone · Web",
+    nome: "Ora",
+    per: "Orologi · iPhone",
     testo:
-      "Magazzino, movimenti, conti e un marketplace riservato fra rivenditori, nativa su iPhone e sincronizzata sul web.",
+      "Gestionale e mercato per chi compra e vende orologi: magazzino, conti che si scrivono da soli e un consorzio riservato fra rivenditori.",
     stato: "arrivo",
     famiglia: "Commercio",
+    pagina: "/lavori/ora",
+  },
+  {
+    nome: "Cassa",
+    per: "Bar tabacchi · Windows",
+    testo:
+      "Banco touch che lavora anche offline, registratori fiscali e cassa automatica in rete, gratta e vinci per biglietto e ordini sul venduto, per una o più sedi.",
+    stato: "collaudo",
+    famiglia: "Commercio",
+    pagina: "/lavori/cassa",
+    scarica: true,
   },
   {
     nome: "Prenota",
@@ -100,19 +114,36 @@ const PRODOTTI: {
     famiglia: "AI e automazione",
   },
   {
+    nome: "We Are Savior",
+    per: "Studi di consulenza",
+    testo:
+      "La piattaforma che porta l'impresa allo stesso tavolo con gli esperti: consulenze in video, finanziamenti a confronto e check dell'azienda, dal telefono.",
+    stato: "collaudo",
+    famiglia: "Gestione e conti",
+    pagina: "/lavori/savior",
+  },
+  {
+    nome: "Quadra",
+    per: "Studi e consulenti",
+    testo:
+      "Il controllo di gestione dei clienti: i file del mese letti in automatico e il prospetto compilato in pochi secondi, con le quadrature e lo scadenziario.",
+    stato: "produzione",
+    famiglia: "Gestione e conti",
+  },
+  {
+    nome: "Cardarella",
+    per: "Imprese edili",
+    testo:
+      "Dall'offerta all'incasso: computo sul prezzario regionale, cantieri e capocantiere da telefono, acquisti, SAL, F24 e la cassa dei prossimi tre mesi.",
+    stato: "disponibile",
+    famiglia: "Gestione e conti",
+  },
+  {
     nome: "Pannello",
     per: "Titolari e direzione",
     testo:
       "Il controllo di gestione in una schermata: margini, cassa, magazzino, marketing e scadenze aggiornati ogni mattina, con l'avviso quando un numero esce dai binari.",
     stato: "disponibile",
-    famiglia: "Gestione e conti",
-  },
-  {
-    nome: "Documenti",
-    per: "Professionisti e PMI",
-    testo:
-      "Fatture, preventivi, DDT e prima nota in partita doppia: ogni documento scrive da solo la sua registrazione, dal computer o dal telefono.",
-    stato: "produzione",
     famiglia: "Gestione e conti",
   },
   {
@@ -124,6 +155,8 @@ const PRODOTTI: {
     famiglia: "Commercio",
   },
 ];
+
+const NUMERI: Record<number, string> = { 12: "Dodici", 13: "Tredici", 14: "Quattordici", 15: "Quindici", 16: "Sedici" };
 
 export function Prodotti() {
   const [famiglia, setFamiglia] = useState<Famiglia>("Tutti");
@@ -147,7 +180,7 @@ export function Prodotti() {
 
       <div className="mt-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <p className="max-w-md text-[15px] leading-relaxed text-t2" data-rv>
-          Dodici prodotti nati dai lavori veri. Si parte da una base già
+          {NUMERI[PRODOTTI.length] ?? PRODOTTI.length} prodotti nati dai lavori veri. Si parte da una base già
           collaudata e la si cuce sull&apos;attività: tempi più corti, costi più
           bassi, nessun compromesso sul su misura.
         </p>
@@ -204,6 +237,20 @@ export function Prodotti() {
               <p className="mt-5 max-w-md text-[14.5px] leading-relaxed text-t2 transition-colors duration-500 group-hover:text-paper">
                 {p.testo}
               </p>
+              {p.pagina || p.scarica ? (
+                <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
+                  {p.pagina ? (
+                    <a href={p.pagina} className="label text-paper underline decoration-[color:var(--line-2)] underline-offset-[6px] transition-colors hover:decoration-paper">
+                      Il progetto →
+                    </a>
+                  ) : null}
+                  {p.scarica ? (
+                    <a href="/scarica" className="label label-accent underline decoration-[color:var(--line-2)] underline-offset-[6px] transition-colors hover:decoration-accent">
+                      Scarica per Windows ↓
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </article>
         ))}
