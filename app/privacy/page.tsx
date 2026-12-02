@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           >
             consortium@settanta.eu
           </a>{" "}
-          (PEC: delucacarlo@mypec.eu).
+          (PEC: consortium@mypec.eu).
         </p>
       </LegalSection>
 
